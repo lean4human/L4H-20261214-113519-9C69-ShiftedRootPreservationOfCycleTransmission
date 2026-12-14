@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "删去一个圈点后，进入附圈的固定距离项正好少加一次，其余项只有圈传输改动",
+      "clause": "source-claim",
+      "conclusion": "新旧根距离和相等当且仅当新旧连接点传输差等于基图中根到连接点的距离",
+      "definitions": "把从根到附圈任一点的距离写成根到连接点的距离加圈内距离",
+      "dependencies": "需要 Mathlib 图距离与有限和。共用连接点保证经该点相加的距离公式",
+      "hypotheses": "基图连通，连接点和根互异，删圈内非连接点，圈阶偶数且至少四",
+      "nonvacuity": "四圈、两顶点基图可作为条件的具体实例，等价式两端都按给定公式定义",
+      "quantifiers": "量化每个满足条件的有限连通基图及其互异根、连接点和偶数附圈",
+      "scope_and_credit": "第六页结论写出保存条件代替式四，逆向由同一线性差公式即得",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26e23bac163039fec60c14525e5a9ff2458dfbe0d0071b5f2909f84ad5b1299d",
+  "repository": "lean4human/L4H-20261214-113519-9C69-ShiftedRootPreservationOfCycleTransmission",
+  "reviewer_operation": "site-review-BwA9vuyavrUoC10NkzNqamNUVcxRe9l0fD3002qrBTo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "量化每个满足条件的有限连通基图及其互异根、连接点和偶数附圈。把从根到附圈任一点的距离写成根到连接点的距离加圈内距离。基图连通，连接点和根互异，删圈内非连接点，圈阶偶数且至少四。新旧根距离和相等当且仅当新旧连接点传输差等于基图中根到连接点的距离。删去一个圈点后，进入附圈的固定距离项正好少加一次，其余项只有圈传输改动。四圈、两顶点基图可作为条件的具体实例，等价式两端都按给定公式定义。需要 Mathlib 图距离与有限和。共用连接点保证经该点相加的距离公式。第六页结论写出保存条件代替式四，逆向由同一线性差公式即得",
+  "source_digest": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b",
+  "target_id": "proposition"
+}

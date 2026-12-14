@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "attached",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ) (F : SimpleGraph (Fin p)) (u a : Fin p) (root gone : Fin n)\n    (different : root ≠ gone), F.Connected → u ≠ a → 4 ≤ n → Even n →\n    let C := cycleGraph n\n    let deleted := deleteVertices C {gone}\n    let stays : {j : Fin n // j ∉ ({gone} : Finset (Fin n))} := ⟨root,by simpa using different⟩\n    let before : ℤ := ∑ j : Fin n, ((F.dist u a + C.dist root j : ℕ) : ℤ)\n    let after : ℤ := ∑ j : {j : Fin n // j ∉ ({gone} : Finset (Fin n))},\n      ((F.dist u a + deleted.dist stays j : ℕ) : ℤ)\n    let sn : ℤ := ∑ j : Fin n, (C.dist root j : ℤ)\n    let snew : ℤ := ∑ j : {j : Fin n // j ∉ ({gone} : Finset (Fin n))},\n      (deleted.dist stays j : ℤ)\n    after = before ↔ snew - sn = (F.dist u a : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-38cb4ea99c14e52320e140dd3811d8cbe952a346",
+  "reading": {
+    "en": {
+      "contribution": "This accounts for the fixed distance from the original root to the attachment vertex.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "This accounts for the fixed distance from the original root to the attachment vertex.",
+      "statement": "Attach a cycle at a vertex $a$ of a connected base graph with chosen root $u$. For the sum of distances from $u$ to the cycle vertices, deleting a nonattachment cycle vertex preserves that sum exactly when the new minus the old transmission from $a$ equals $d_F(u,a)$.",
+      "title": "Transmission balance when the cycle has a separate attachment vertex"
+    },
+    "zh": {
+      "contribution": "这条等式计入了原根到接点的固定距离。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这条等式计入了原根到接点的固定距离。",
+      "statement": "将一圈在底图顶点 $a$ 处接入，底图连通且指定根 $u$。删去不同于 $a$ 的一个圈顶点后，从 $u$ 到圈顶点的距离和保持不变，当且仅当从 $a$ 出发的圈内距离和的增量为 $d_F(u,a)$。",
+      "title": "圈的接点与根分离时的距离和条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C69-ShiftedRootPreservationOfCycleTransmission",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "Attach a cycle at a vertex $a$ of a connected base graph with chosen root $u$. For the sum of distances from $u$ to the cycle vertices, deleting a nonattachment cycle vertex preserves that sum exactly when the new minus the old transmission from $a$ equals $d_F(u,a)$.",
+      "correspondence": "This accounts for the fixed distance from the original root to the attachment vertex.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "The base vertices are distinct. The attached cycle has even order at least four. Each route from the original root to a cycle vertex passes through the single attachment, which is included in both sums.",
+      "reviewer": "site-review-BwA9vuyavrUoC10NkzNqamNUVcxRe9l0fD3002qrBTo",
+      "scope": "Page 6, Conclusion, shifted attachment root",
+      "source_statement": "attached"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-38cb4ea99c14e52320e140dd3811d8cbe952a346",
+    "reviewer": "site-review-BwA9vuyavrUoC10NkzNqamNUVcxRe9l0fD3002qrBTo",
+    "source_sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b",
+    "target_digest": "f496bbb190d5fcfe00b7a7ded2c861aefe87a52cae21013ba99c975227ece86f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 6, Conclusion, shifted attachment root",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "38cb4ea99c14e52320e140dd3811d8cbe952a346",
+    "sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b"
+  },
+  "source_digest": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b",
+  "sources": {
+    "README.md": {
+      "sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef deleteVertices {n : ℕ} (G : SimpleGraph (Fin n)) (removed : Finset (Fin n)) :\n    SimpleGraph {v : Fin n // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ) (F : SimpleGraph (Fin p)) (u a : Fin p) (root gone : Fin n)\n    (different : root ≠ gone), F.Connected → u ≠ a → 4 ≤ n → Even n →\n    let C := cycleGraph n\n    let deleted := deleteVertices C {gone}\n    let stays : {j : Fin n // j ∉ ({gone} : Finset (Fin n))} := ⟨root,by simpa using different⟩\n    let before : ℤ := ∑ j : Fin n, ((F.dist u a + C.dist root j : ℕ) : ℤ)\n    let after : ℤ := ∑ j : {j : Fin n // j ∉ ({gone} : Finset (Fin n))},\n      ((F.dist u a + deleted.dist stays j : ℕ) : ℤ)\n    let sn : ℤ := ∑ j : Fin n, (C.dist root j : ℤ)\n    let snew : ℤ := ∑ j : {j : Fin n // j ∉ ({gone} : Finset (Fin n))},\n      (deleted.dist stays j : ℤ)\n    after = before ↔ snew - sn = (F.dist u a : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "f496bbb190d5fcfe00b7a7ded2c861aefe87a52cae21013ba99c975227ece86f"
+  },
+  "target_id": "proposition"
+}
