@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f496bbb190d5fcfe00b7a7ded2c861aefe87a52cae21013ba99c975227ece86f",
-      "source": {
-        "revision": "38cb4ea99c14e52320e140dd3811d8cbe952a346",
-        "path": "README.md",
-        "sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 6, Conclusion, shifted attachment root",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "Attach a cycle at a vertex $a$ of a connected base graph with chosen root $u$. For the sum of distances from $u$ to the cycle vertices, deleting a nonattachment cycle vertex preserves that sum exactly when the new minus the old transmission from $a$ equals $d_F(u,a)$.",
@@ -35,7 +23,43 @@
           "title": "圈的接点与根分离时的距离和条件",
           "value": "这条等式计入了原根到接点的固定距离。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "Attach a cycle at a vertex $a$ of a connected base graph with chosen root $u$. For the sum of distances from $u$ to the cycle vertices, deleting a nonattachment cycle vertex preserves that sum exactly when the new minus the old transmission from $a$ equals $d_F(u,a)$.",
+          "correspondence": "This accounts for the fixed distance from the original root to the attachment vertex.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "The base vertices are distinct. The attached cycle has even order at least four. Each route from the original root to a cycle vertex passes through the single attachment, which is included in both sums.",
+          "reviewer": "site-review-BwA9vuyavrUoC10NkzNqamNUVcxRe9l0fD3002qrBTo",
+          "scope": "Page 6, Conclusion, shifted attachment root",
+          "source_statement": "attached"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "b89cca51c4905740dd3ddda10b99fe1a7aa0866a07bb7f3fbbd193e48ebe95e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26e23bac163039fec60c14525e5a9ff2458dfbe0d0071b5f2909f84ad5b1299d"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-38cb4ea99c14e52320e140dd3811d8cbe952a346",
+        "reviewer": "site-review-BwA9vuyavrUoC10NkzNqamNUVcxRe9l0fD3002qrBTo",
+        "source_sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b",
+        "target_digest": "f496bbb190d5fcfe00b7a7ded2c861aefe87a52cae21013ba99c975227ece86f"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 6, Conclusion, shifted attachment root",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "38cb4ea99c14e52320e140dd3811d8cbe952a346",
+        "sha256": "d68aa503e9eee77b332395b41fd5ca49eee2ab42ec8c0e2e6676f0a3de65749b"
+      },
+      "state": "ready",
+      "target_digest": "f496bbb190d5fcfe00b7a7ded2c861aefe87a52cae21013ba99c975227ece86f"
     }
   }
 }
